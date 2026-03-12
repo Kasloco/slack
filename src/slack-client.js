@@ -16,7 +16,12 @@ function buildIconOptions(options) {
   if (iconUrl) {
     return { icon_url: iconUrl };
   }
-  return { icon_emoji: options.iconEmoji || config.slack.defaultIconEmoji };
+  const iconEmoji = options.iconEmoji || config.slack.defaultIconEmoji;
+  if (iconEmoji) {
+    return { icon_emoji: iconEmoji };
+  }
+  // No override — Slack will use the app's configured icon from api.slack.com/apps
+  return {};
 }
 
 async function sendSlackMessage(message, options = {}) {

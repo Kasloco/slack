@@ -7,7 +7,7 @@ const config = {
     webhookUrl: process.env.SLACK_WEBHOOK_URL,
     defaultUsername: process.env.DEFAULT_USERNAME || 'Cursor',
     defaultIconUrl: process.env.DEFAULT_ICON_URL || null,
-    defaultIconEmoji: process.env.DEFAULT_ICON_EMOJI || ':robot_face:',
+    defaultIconEmoji: process.env.DEFAULT_ICON_EMOJI || null,
   },
 };
 
